@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palet (format "R G B"). Terang: off-white hangat + sage green. Gelap: versi gelap dari palet yang sama. */
+:root {
+  --bg: 250 249 246;          /* #FAF9F6 */
+  --surface: 255 255 255;
+  --ink: 43 42 39;
+  --muted: 107 103 95;
+  --line: 231 228 220;
+  --accent: 78 112 96;        /* sage green */
+  --accent-ink: 255 255 255;
+  --accent-soft: 230 237 231;
+  --warm: 241 239 233;
+  --alert: 143 74 53;
+  --alert-soft: 247 235 230;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 22 23 21;
+    --surface: 30 32 29;
+    --ink: 236 233 228;
+    --muted: 163 159 150;
+    --line: 45 48 43;
+    --accent: 156 187 167;
+    --accent-ink: 20 32 26;
+    --accent-soft: 36 48 41;
+    --warm: 35 37 33;
+    --alert: 227 166 144;
+    --alert-soft: 46 33 28;
+    color-scheme: dark;
+  }
+}
+
+html { background: rgb(var(--bg)); }
+body {
+  color: rgb(var(--ink));
+  font-family: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+
+/* Animasi pelan & lembut */
+@keyframes mc-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes mc-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.mc-fade { animation: mc-fade .5s ease both; }
+.mc-dot { animation: mc-dot 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .mc-dot { animation: none; opacity: .6; }
+}
